@@ -1,0 +1,544 @@
+[
+  {
+    "id": "lesson_1787310392515",
+    "title": "ghgfengmrf",
+    "videoId": "QlwuFsUc_NE",
+    "author": "jwhgmhged",
+    "description": "nwgfnxbwv",
+    "source": "youtube",
+    "videoDuration": 300,
+    "thumbnail": "https://i.ytimg.com/vi/QlwuFsUc_NE/mqdefault.jpg",
+    "events": [
+      {
+        "id": "event_1787310427535",
+        "time": 45,
+        "type": "multiple-choice",
+        "isMultiSelect": false,
+        "question": "rrtfrtfr",
+        "choices": [
+          {
+            "id": "c1",
+            "text": "r",
+            "isCorrect": false
+          },
+          {
+            "id": "c2",
+            "text": "rfrf",
+            "isCorrect": false
+          },
+          {
+            "id": "c3",
+            "text": "rfcr",
+            "isCorrect": true
+          },
+          {
+            "id": "c4",
+            "text": "rfrfv",
+            "isCorrect": false
+          }
+        ],
+        "explanation": ""
+      }
+    ],
+    "createdAt": "2026-08-21T11:06:32.515Z",
+    "updatedAt": "2026-08-21T11:07:09.412Z"
+  },
+  {
+    "id": "lesson_1787309891398",
+    "title": "Menara Eifel",
+    "videoId": "ZV2Sn4Wz17Q",
+    "author": "Dini",
+    "description": "Dini",
+    "source": "youtube",
+    "videoDuration": 300,
+    "thumbnail": "https://i.ytimg.com/vi/ZV2Sn4Wz17Q/mqdefault.jpg",
+    "events": [
+      {
+        "id": "event_1787309926025",
+        "time": 45,
+        "type": "multiple-choice",
+        "isMultiSelect": false,
+        "question": "Hai",
+        "choices": [
+          {
+            "id": "c1",
+            "text": "apa",
+            "isCorrect": false
+          },
+          {
+            "id": "c2",
+            "text": "kabar",
+            "isCorrect": false
+          },
+          {
+            "id": "c3",
+            "text": "kamu",
+            "isCorrect": false
+          },
+          {
+            "id": "c4",
+            "text": "disana",
+            "isCorrect": true
+          }
+        ],
+        "explanation": ""
+      }
+    ],
+    "createdAt": "2026-08-21T10:58:11.398Z",
+    "updatedAt": "2026-08-21T11:07:09.412Z"
+  },
+  {
+    "id": "lesson_1787309101688",
+    "title": "Roy dan Tifa",
+    "videoId": "lDzMNWWKbfU",
+    "author": "Roy",
+    "description": "Roy",
+    "source": "youtube",
+    "videoDuration": 300,
+    "thumbnail": "https://i.ytimg.com/vi/lDzMNWWKbfU/mqdefault.jpg",
+    "events": [
+      {
+        "id": "event_1787309132887",
+        "time": 445,
+        "type": "multiple-choice",
+        "isMultiSelect": false,
+        "question": "blaaa blaaa bla",
+        "choices": [
+          {
+            "id": "c1",
+            "text": "asli",
+            "isCorrect": true
+          },
+          {
+            "id": "c2",
+            "text": "plasu",
+            "isCorrect": false
+          }
+        ],
+        "explanation": ""
+      }
+    ],
+    "createdAt": "2026-08-21T10:45:01.688Z",
+    "updatedAt": "2026-08-21T11:07:09.412Z"
+  },
+  {
+    "id": "lesson_1787307948505",
+    "title": "Erica Carlina",
+    "videoId": "409ANofO7bQ",
+    "author": "Erica Carlina",
+    "description": "Erica",
+    "source": "youtube",
+    "videoDuration": 300,
+    "thumbnail": "https://i.ytimg.com/vi/409ANofO7bQ/mqdefault.jpg",
+    "events": [
+      {
+        "id": "event_1787308244473",
+        "time": 45,
+        "type": "multiple-choice",
+        "isMultiSelect": false,
+        "question": "siapa erika carlina",
+        "choices": [
+          {
+            "id": "c1",
+            "text": "aku",
+            "isCorrect": true
+          },
+          {
+            "id": "c2",
+            "text": "kamu",
+            "isCorrect": false
+          },
+          {
+            "id": "c3",
+            "text": "saya",
+            "isCorrect": false
+          },
+          {
+            "id": "c4",
+            "text": "dia",
+            "isCorrect": false
+          }
+        ],
+        "explanation": ""
+      }
+    ],
+    "createdAt": "2026-08-21T10:25:48.505Z",
+    "updatedAt": "2026-08-21T11:07:09.412Z"
+  },
+  {
+    "id": "lesson_1787303310193",
+    "title": "SOP Live Streaming",
+    "videoId": "9LYTrHK8hA8",
+    "author": "St Budiarti",
+    "description": "SOP Live Streaming",
+    "source": "youtube",
+    "videoDuration": 300,
+    "thumbnail": "https://i.ytimg.com/vi/9LYTrHK8hA8/mqdefault.jpg",
+    "events": [
+      {
+        "id": "event_1787303346332",
+        "time": 45,
+        "type": "multiple-choice",
+        "isMultiSelect": false,
+        "question": "Apa itu Live Streamer",
+        "choices": [
+          {
+            "id": "c1",
+            "text": "Aku",
+            "isCorrect": true
+          },
+          {
+            "id": "c2",
+            "text": "Kamu ",
+            "isCorrect": false
+          },
+          {
+            "id": "c3",
+            "text": "dan Dia",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "xxxx"
+      }
+    ],
+    "createdAt": "2026-08-21T09:08:30.193Z",
+    "updatedAt": "2026-08-21T11:07:09.412Z"
+  },
+  {
+    "id": "6a78ed5862681401e1f384be",
+    "title": "#ThinkTwice - Your Digital Footprint Matters",
+    "description": "Potensi Kreatif interactive video lesson. Make any video your lesson. Learn how digital footprints impact your future reputation, career, and academics.",
+    "author": "Eko Sulistiyono",
+    "videoId": "9eSxZPu4oqQ",
+    "source": "youtube",
+    "videoDuration": 610,
+    "thumbnail": "https://i.ytimg.com/vi/9eSxZPu4oqQ/mqdefault.jpg",
+    "events": [
+      {
+        "id": "q1",
+        "type": "multiple-choice",
+        "time": 46.6,
+        "question": "What is it called when someone sends or shares naked pictures of themselves?",
+        "isMultiSelect": false,
+        "choices": [
+          {
+            "id": "c1_1",
+            "text": "Nudeing",
+            "isCorrect": false
+          },
+          {
+            "id": "c1_2",
+            "text": "Sexting",
+            "isCorrect": true
+          },
+          {
+            "id": "c1_3",
+            "text": "Pixting",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Sexting refers to sending, receiving, or forwarding sexually explicit messages, photographs, or images."
+      },
+      {
+        "id": "q2",
+        "type": "multiple-choice",
+        "time": 56.3,
+        "question": "What % of teens admit to sexting?",
+        "isMultiSelect": false,
+        "choices": [
+          {
+            "id": "c2_1",
+            "text": "1 in 5 (20%)",
+            "isCorrect": true
+          },
+          {
+            "id": "c2_2",
+            "text": "40%",
+            "isCorrect": false
+          },
+          {
+            "id": "c2_3",
+            "text": "100%",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Studies show approximately 1 in 5 teens (around 20%) admit to having sent or received sexts."
+      },
+      {
+        "id": "q3",
+        "type": "multiple-choice",
+        "time": 57,
+        "question": "True or False: 40% of Teens send nude pictures.",
+        "isMultiSelect": false,
+        "choices": [
+          {
+            "id": "c3_1",
+            "text": "True",
+            "isCorrect": false
+          },
+          {
+            "id": "c3_2",
+            "text": "False",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "40% is an overestimate; true figures are around 20% (1 in 5)."
+      },
+      {
+        "id": "q4",
+        "type": "multiple-choice",
+        "time": 104.6,
+        "question": "Which of the following Apps are commonly used by Teens to send their messages? (Select all that apply)",
+        "isMultiSelect": true,
+        "choices": [
+          {
+            "id": "c4_1",
+            "text": "Snapchat",
+            "isCorrect": true
+          },
+          {
+            "id": "c4_2",
+            "text": "Tumblr",
+            "isCorrect": true
+          },
+          {
+            "id": "c4_3",
+            "text": "Facebook",
+            "isCorrect": true
+          },
+          {
+            "id": "c4_4",
+            "text": "Instagram",
+            "isCorrect": true
+          },
+          {
+            "id": "c4_5",
+            "text": "Email",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Social media and instant messaging apps like Snapchat, Instagram, and Facebook are the primary platforms."
+      },
+      {
+        "id": "q5",
+        "type": "multiple-choice",
+        "time": 182.7,
+        "question": "What you post on Social Media today will never have an effect on your life in the future.",
+        "isMultiSelect": false,
+        "choices": [
+          {
+            "id": "c5_1",
+            "text": "Oh it ABSOLUTELY WILL!",
+            "isCorrect": true
+          },
+          {
+            "id": "c5_2",
+            "text": "No way - no one will ever know I sent those images.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Digital footprints are permanent and searchable. Colleges and employers frequently screen candidates."
+      },
+      {
+        "id": "q6",
+        "type": "multiple-choice",
+        "time": 183.5,
+        "question": "Even college coaches check social media and drop recruits that seem questionable based on their postings.",
+        "isMultiSelect": false,
+        "choices": [
+          {
+            "id": "c6_1",
+            "text": "True",
+            "isCorrect": true
+          },
+          {
+            "id": "c6_2",
+            "text": "False",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "College admissions officers and athletic coaches routinely vet prospects' social media history."
+      },
+      {
+        "id": "q7",
+        "type": "multiple-choice",
+        "time": 251.5,
+        "question": "How many people are you interacting with on social media?",
+        "isMultiSelect": false,
+        "choices": [
+          {
+            "id": "c7_1",
+            "text": "A small group of people",
+            "isCorrect": false
+          },
+          {
+            "id": "c7_2",
+            "text": "A couple friends",
+            "isCorrect": false
+          },
+          {
+            "id": "c7_3",
+            "text": "It is unknown, anyone can spread it after they get it",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Once content is published or sent, you lose control over who captures or forwards it."
+      },
+      {
+        "id": "q8",
+        "type": "multiple-choice",
+        "time": 338.6,
+        "question": "What is the possible range of punishment for sending or possessing naked pictures of minors?",
+        "isMultiSelect": false,
+        "choices": [
+          {
+            "id": "c8_1",
+            "text": "10-30 years in prison",
+            "isCorrect": true
+          },
+          {
+            "id": "c8_2",
+            "text": "Life in Prison",
+            "isCorrect": false
+          },
+          {
+            "id": "c8_3",
+            "text": "A couple years in prison",
+            "isCorrect": false
+          },
+          {
+            "id": "c8_4",
+            "text": "No Penalty",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Possession or distribution of illicit minor photos can be charged as a serious felony carrying 10-30 years."
+      },
+      {
+        "id": "q9",
+        "type": "multiple-choice",
+        "time": 350,
+        "question": "Even if you didn't do jail time, you can still become ____________?",
+        "isMultiSelect": false,
+        "choices": [
+          {
+            "id": "c9_1",
+            "text": "A pedophile",
+            "isCorrect": false
+          },
+          {
+            "id": "c9_2",
+            "text": "A sextoholic",
+            "isCorrect": false
+          },
+          {
+            "id": "c9_3",
+            "text": "A registered sex offender",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "A conviction can result in mandatory lifetime registration as a sex offender."
+      },
+      {
+        "id": "q10",
+        "type": "multiple-choice",
+        "time": 361.3,
+        "question": "Your digital footprint can impact which areas of your life? (Click all that apply)",
+        "isMultiSelect": true,
+        "choices": [
+          {
+            "id": "c10_1",
+            "text": "Future Job & Career",
+            "isCorrect": true
+          },
+          {
+            "id": "c10_2",
+            "text": "Academics & College Acceptance",
+            "isCorrect": true
+          },
+          {
+            "id": "c10_3",
+            "text": "Reputation & Relationships",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Your digital footprint impacts nearly all aspects of your adult life, education, and career prospects."
+      },
+      {
+        "id": "q11",
+        "type": "multiple-choice",
+        "time": 433.4,
+        "question": "True or False: What you post on social media is always an accurate depiction of who you are as a person.",
+        "isMultiSelect": false,
+        "choices": [
+          {
+            "id": "c11_1",
+            "text": "True",
+            "isCorrect": false
+          },
+          {
+            "id": "c11_2",
+            "text": "False",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Social media often portrays exaggerated, impulsive, or filtered snippets rather than complete character."
+      },
+      {
+        "id": "q12",
+        "type": "multiple-choice",
+        "time": 504.8,
+        "question": "In the future, can social media posts possibly cost you your job?",
+        "isMultiSelect": false,
+        "choices": [
+          {
+            "id": "c12_1",
+            "text": "No",
+            "isCorrect": false
+          },
+          {
+            "id": "c12_2",
+            "text": "Yes",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Countless individuals have lost employment or job offers due to inappropriate posts or comments."
+      },
+      {
+        "id": "n1",
+        "type": "note",
+        "time": 528.6,
+        "title": "Instructor Rule of Thumb",
+        "note": "💡 Good way to spot-check yourself before posting: 'Would I feel comfortable showing this to my Grandmother?' If not, don't post it!"
+      },
+      {
+        "id": "q13",
+        "type": "multiple-choice",
+        "time": 561.9,
+        "question": "Ultimately, who can see your posts?",
+        "isMultiSelect": false,
+        "choices": [
+          {
+            "id": "c13_1",
+            "text": "Anyone with access to the internet",
+            "isCorrect": true
+          },
+          {
+            "id": "c13_2",
+            "text": "No one, I block everyone",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Screenshots and archives mean anything online can eventually be seen by anyone."
+      },
+      {
+        "id": "n2",
+        "type": "note",
+        "time": 600,
+        "title": "Key Takeaway",
+        "note": "🛡️ THINK TWICE before you post, send, or share anything online! Protect your future digital identity."
+      }
+    ],
+    "updatedAt": "2026-08-21T11:07:09.412Z"
+  }
+]

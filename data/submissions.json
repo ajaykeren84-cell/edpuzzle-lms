@@ -1,0 +1,82 @@
+[
+  {
+    "id": "sub_1787309445808",
+    "lessonId": "lesson_1787309101688",
+    "lessonTitle": "Roy dan Tifa",
+    "studentName": "Learner",
+    "submittedAt": "2026-08-21T10:50:45.808Z",
+    "totalQuestions": 1,
+    "correctCount": 1,
+    "scorePercent": 100,
+    "watchPercentage": 100,
+    "detailedResults": [
+      {
+        "questionId": "event_1787309132887",
+        "question": "blaaa blaaa bla",
+        "studentAnswer": "c1",
+        "isCorrect": true,
+        "explanation": ""
+      }
+    ]
+  },
+  {
+    "id": "sub_1787309437888",
+    "lessonId": "lesson_1787309101688",
+    "lessonTitle": "Roy dan Tifa",
+    "studentName": "Learner",
+    "submittedAt": "2026-08-21T10:50:37.888Z",
+    "totalQuestions": 1,
+    "correctCount": 1,
+    "scorePercent": 100,
+    "watchPercentage": 100,
+    "detailedResults": [
+      {
+        "questionId": "event_1787309132887",
+        "question": "blaaa blaaa bla",
+        "studentAnswer": "c1",
+        "isCorrect": true,
+        "explanation": ""
+      }
+    ]
+  },
+  {
+    "id": "sub_1787308747427",
+    "lessonId": "lesson_1787303310193",
+    "lessonTitle": "SOP Live Streaming",
+    "studentName": "Learner",
+    "submittedAt": "2026-08-21T10:39:07.427Z",
+    "totalQuestions": 1,
+    "correctCount": 0,
+    "scorePercent": 0,
+    "watchPercentage": 100,
+    "detailedResults": [
+      {
+        "questionId": "event_1787303346332",
+        "question": "Apa itu Live Streamer",
+        "studentAnswer": "c2",
+        "isCorrect": false,
+        "explanation": "xxxx"
+      }
+    ]
+  },
+  {
+    "id": "sub_1787308734921",
+    "lessonId": "lesson_1787307948505",
+    "lessonTitle": "Erica Carlina",
+    "studentName": "Learner",
+    "submittedAt": "2026-08-21T10:38:54.921Z",
+    "totalQuestions": 1,
+    "correctCount": 1,
+    "scorePercent": 100,
+    "watchPercentage": 100,
+    "detailedResults": [
+      {
+        "questionId": "event_1787308244473",
+        "question": "siapa erika carlina",
+        "studentAnswer": "c1",
+        "isCorrect": true,
+        "explanation": ""
+      }
+    ]
+  }
+]

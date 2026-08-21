@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POTENSI CREATIVE - Interactive Video LMS</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b1120;
+      color: #f8fafc;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    .video-responsive {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background-color: #000;
+      border-radius: 1rem;
+    }
+    .video-responsive iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .timeline-bar {
+      position: relative;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .timeline-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #6366f1);
+      border-radius: 6px;
+      transition: width 0.15s linear;
+    }
+    .timeline-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #0b1120;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 10;
+    }
+    .timeline-marker:hover {
+      transform: translate(-50%, -50%) scale(1.4);
+      z-index: 20;
+    }
+    .marker-question {
+      background-color: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+    }
+    .marker-answered {
+      background-color: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+    .marker-note {
+      background-color: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+    }
+    .choice-btn {
+      transition: all 0.2s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: #60a5fa;
+      background-color: rgba(37, 99, 235, 0.12);
+      transform: translateX(4px);
+    }
+    .choice-selected {
+      border-color: #2563eb !important;
+      background-color: rgba(37, 99, 235, 0.25) !important;
+    }
+    .choice-correct {
+      border-color: #10b981 !important;
+      background-color: rgba(16, 185, 129, 0.2) !important;
+      color: #6ee7b7 !important;
+    }
+    .choice-wrong {
+      border-color: #ef4444 !important;
+      background-color: rgba(239, 68, 68, 0.2) !important;
+      color: #fca5a5 !important;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- NAVBAR -->
+  <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Matching Logo & Header from http://localhost:3009/dashboard -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-blue-500/30">
+          <i class="fa-solid fa-bolt text-sm"></i>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-black tracking-tight text-white leading-tight">POTENSI CREATIVE</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold uppercase tracking-wider">LMS Hub</span>
+          </div>
+          <span class="text-[10px] text-blue-400 font-semibold tracking-wider uppercase">Live Agency Interactive LMS</span>
+        </div>
+      </div>
+
+        <!-- Video / Lesson Selector -->
+        <div id="lessonSelectorWrapper" class="hidden md:flex items-center gap-2 bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
+          <i class="fa-solid fa-film text-blue-400 text-xs"></i>
+          <span class="text-xs text-slate-400 font-semibold">Video:</span>
+          <select id="lessonSelectDropdown" class="bg-slate-900 text-white text-xs rounded px-2 py-0.5 outline-none border border-slate-700 cursor-pointer max-w-[180px] truncate">
+          </select>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
+          <i class="fa-solid fa-user-graduate text-blue-400 text-sm"></i>
+          <span class="text-xs text-slate-400 font-semibold">Learner:</span>
+          <input id="studentNameInput" type="text" value="Learner" placeholder="Nama Learner" 
+                 class="bg-transparent text-sm text-slate-200 font-medium outline-none w-28 focus:w-36 transition-all">
+        </div>
+
+
+        <div class="flex items-center gap-1.5 bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300">
+          <i class="fa-solid fa-stopwatch text-amber-400"></i>
+
+          <span class="hidden md:inline">Timer Soal:</span>
+          <select id="timerDurationSelect" class="bg-slate-900 text-amber-300 text-xs rounded px-1.5 py-0.5 outline-none border border-slate-700 cursor-pointer">
+            <option value="30">30 Detik</option>
+            <option value="45" selected>45 Detik</option>
+            <option value="60">60 Detik</option>
+            <option value="90">90 Detik</option>
+            <option value="0">Tanpa Batas</option>
+          </select>
+        </div>
+
+        <button id="btnOpenAnswerKey" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-sm font-semibold text-blue-300 transition-colors shadow-sm">
+          <i class="fa-solid fa-key text-amber-400"></i>
+          <span>Kunci Jawaban</span>
+        </button>
+
+        <a href="/gradebook" target="_blank" id="btnOpenGradebook" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium text-slate-200 transition-colors shadow-sm cursor-pointer" title="Buka Gradebook di Tab Baru">
+          <i class="fa-solid fa-chart-pie text-emerald-400"></i>
+          <span>Gradebook</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+
+  <!-- MAIN WRAPPER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 flex flex-col gap-6 w-full">
+    
+    <!-- LESSON INFO HEADER (Aligned with Dashboard Welcome Banner) -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-6 sm:p-7 rounded-3xl border border-slate-800 shadow-xl">
+      <div>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-400 bg-blue-500/15 px-2.5 py-0.5 rounded-full border border-blue-500/30">Potensi Creative LMS</span>
+          <span id="lessonAuthorBadge" class="text-xs text-slate-400"><i class="fa-solid fa-chalkboard-user mr-1 text-slate-500"></i>Teacher: Eko Sulistiyono</span>
+        </div>
+        <h1 id="lessonTitle" class="text-xl sm:text-2xl font-black text-white tracking-tight">#ThinkTwice - Your Digital Footprint Matters</h1>
+        <p id="lessonDesc" class="text-sm text-slate-300 mt-1 max-w-3xl">Learn why your online actions, posts, and digital footprint have long-lasting consequences on college and career opportunities.</p>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="flex items-center gap-3 self-start lg:self-center">
+        <div class="text-center px-4 py-2 bg-slate-800/80 rounded-xl border border-slate-700">
+          <span class="block text-xs text-slate-400 font-medium">Total Soal</span>
+          <span id="statTotalQuestions" class="text-lg font-bold text-amber-400">13</span>
+        </div>
+        <div class="text-center px-4 py-2 bg-slate-800/80 rounded-xl border border-slate-700">
+          <span class="block text-xs text-slate-400 font-medium">Status Pengerjaan</span>
+          <span id="statCurrentScore" class="text-lg font-bold text-blue-400">0 / 13 Terjawab</span>
+        </div>
+        <div class="text-center px-4 py-2 bg-slate-800/80 rounded-xl border border-slate-700">
+          <span class="block text-xs text-slate-400 font-medium">Progress</span>
+          <span id="statProgressPercent" class="text-lg font-bold text-emerald-400">0%</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MAIN INTERACTIVE GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
+      
+      <!-- LEFT: VIDEO PLAYER (8 cols) -->
+      <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
+        
+        <!-- Video Screen Container -->
+        <div class="relative bg-black rounded-2xl overflow-hidden shadow-2xl border border-slate-800 group select-none">
+          <div class="video-responsive" id="playerWrapper">
+            <iframe id="youtubePlayer" 
+                    src="https://www.youtube-nocookie.com/embed/9eSxZPu4oqQ?enablejsapi=1&controls=0&disablekb=1&rel=0&modestbranding=1&fs=0&iv_load_policy=3" 
+                    title="#ThinkTwice - Your Digital Footprint Matters" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    class="w-full h-full absolute inset-0"></iframe>
+          </div>
+
+          <!-- Video Lock Overlay when active question -->
+          <div id="videoLockOverlay" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center z-20 pointer-events-auto">
+            <div class="w-14 h-14 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl mb-3 animate-bounce border border-blue-500/30">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-1">Checkpoint Kuis Terkunci!</h3>
+            <p class="text-xs text-slate-300 max-w-sm">Video dijeda secara otomatis. Silakan jawab pertanyaan pada panel kanan untuk melanjutkan tontonan.</p>
+          </div>
+
+          <!-- Toast Notification for Skip Prevention Warning -->
+          <div id="skipWarningToast" class="hidden absolute top-4 left-1/2 -translate-x-1/2 bg-rose-600/95 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-2xl border border-rose-400/40 z-30 flex items-center gap-2 animate-bounce transition-all">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="skipWarningText">⛔ Dilarang melewati video! Tonton video secara berurutan.</span>
+          </div>
+        </div>
+
+        <!-- Direct YouTube Info bar -->
+        <div class="flex items-center justify-between px-2 text-xs text-slate-400">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Video ID: <strong id="videoIdDisplayText" class="text-slate-200 font-mono">9eSxZPu4oqQ</strong></span>
+          </div>
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-500/10 border border-blue-500/20 text-[11px] font-semibold text-blue-400">
+            <i class="fa-solid fa-shield-halved text-xs"></i>
+            <span>Potensi Creative: Prevent Skipping ON</span>
+          </div>
+        </div>
+
+
+
+
+
+
+        <!-- Custom Interactive Timeline -->
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col gap-3">
+          <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+            <div class="flex items-center gap-2">
+              <span id="currentTimeDisplay" class="font-mono text-slate-200 font-bold">00:00</span>
+              <span>/</span>
+              <span id="durationDisplay" class="font-mono text-slate-400">10:10</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-slate-400">
+              <span class="inline-block w-2 h-2 rounded-full bg-blue-500"></span>
+              <span>Posisi Terbuka: <strong id="unlockedTimeDisplay" class="text-blue-300 font-mono">00:00</strong></span>
+            </div>
+          </div>
+
+          <!-- Checkpoints Progress Bar -->
+          <div class="relative py-2">
+            <div id="timelineContainer" class="timeline-bar select-none" title="Klik hanya untuk mengulang ke menit yang telah ditonton">
+              <!-- Maximum watched background track -->
+              <div id="timelineWatchedLimit" class="absolute top-0 left-0 h-full bg-slate-700/60 rounded-6px pointer-events-none" style="width: 0%;"></div>
+              <div id="timelineProgress" class="timeline-progress" style="width: 0%;"></div>
+              <div id="timelineMarkersContainer"></div>
+            </div>
+          </div>
+
+          <!-- Player Controls -->
+          <div class="flex items-center justify-between pt-1">
+            <div class="flex items-center gap-2">
+              <button id="btnPlayPause" class="w-10 h-10 rounded-lg bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center transition-all shadow-md">
+                <i id="playIcon" class="fa-solid fa-play text-sm ml-0.5"></i>
+              </button>
+              <button id="btnRewind10" title="Mundur 10 detik" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition-colors">
+                <i class="fa-solid fa-rotate-left"></i> 10s
+              </button>
+              <button id="btnRewindSection" title="Ulang segmen soal sebelumnya" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition-colors">
+                <i class="fa-solid fa-backward-step"></i> Ulang Segmen
+              </button>
+            </div>
+
+            <!-- Legend -->
+            <div class="hidden sm:flex items-center gap-3.5 text-xs text-slate-400">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <span>Soal Kuis</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                <span>Catatan</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span>Selesai</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+
+      <!-- RIGHT: INTERACTIVE PANEL & SIDEBAR (4 cols) -->
+      <div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-4">
+        
+        <!-- Tab Selector -->
+        <!-- Tab Selector: 3 Tabs -->
+        <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs font-semibold">
+          <button id="tabInteractionBtn" class="flex-1 py-2 px-2.5 rounded-lg bg-blue-600 text-white transition-all shadow-sm text-center">
+            <i class="fa-solid fa-bolt mr-1"></i>Soal Aktif
+          </button>
+          <button id="tabAllQuestionsBtn" class="flex-1 py-2 px-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-colors text-center">
+            <i class="fa-solid fa-layer-group mr-1"></i>Daftar Soal (<span id="allQuestionsCountBadge">1</span>)
+          </button>
+          <button id="tabCheckpointsBtn" class="flex-1 py-2 px-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-colors text-center">
+            <i class="fa-solid fa-list-check mr-1"></i>Roadmap
+          </button>
+        </div>
+
+        <!-- Dynamic Interaction Card -->
+        <div id="activeInteractionContainer" class="bg-slate-900 rounded-2xl border border-slate-800 p-6 flex flex-col justify-between min-h-[460px] shadow-xl relative overflow-hidden">
+          
+          <!-- IDLE CARD -->
+          <div id="idleStateCard" class="flex flex-col items-center justify-center text-center my-auto py-6">
+            <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center text-2xl mb-3">
+              <i class="fa-solid fa-circle-question animate-pulse"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-200 mb-1">Siap Mengerjakan Soal?</h3>
+            <p class="text-xs text-slate-400 max-w-xs leading-relaxed mb-4">
+              Putar video untuk menjawab di setiap menit, atau klik tombol di bawah untuk langsung membuka soal pertama:
+            </p>
+            <div class="flex flex-col sm:flex-row items-center gap-2.5 w-full max-w-xs">
+              <button id="btnJumpFirstQuestion" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <i class="fa-solid fa-play"></i> Buka Soal 1 (00:45)
+              </button>
+              <button id="btnViewAllQuestionsDirect" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <i class="fa-solid fa-list-ul text-amber-400"></i> Lihat Semua Soal
+              </button>
+            </div>
+            <!-- Next Question Countdown Badge in Idle Card -->
+            <div id="idleNextTimerBox" class="mt-4 p-3 bg-slate-800/80 rounded-xl border border-slate-700/80 w-full max-w-xs flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400 font-medium"><i class="fa-solid fa-hourglass-half text-amber-400 mr-1.5"></i>Soal Berikutnya:</span>
+                <span id="nextQuestionCountdownText" class="font-mono font-bold text-amber-300">00:45</span>
+              </div>
+              <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                <div id="nextQuestionCountdownBar" class="bg-gradient-to-r from-blue-500 to-amber-400 h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                <span>Waktu Sekarang: <strong id="idleCurrentTime" class="text-slate-300">00:00</strong></span>
+                <span>Target: <strong id="idleTargetTime" class="text-amber-300">00:45</strong></span>
+              </div>
+            </div>
+
+            <div id="idleSummaryCountsText" class="mt-4 text-[11px] text-slate-500">
+              <i class="fa-solid fa-list-check mr-1"></i>Total 1 Pertanyaan Kuis
+            </div>
+          </div>
+
+
+          <!-- QUESTION CARD WITH ANSWERING TIMER -->
+          <div id="questionStateCard" class="hidden flex-col gap-3.5 animate-fade-in relative">
+            
+            <!-- Question Answering Timer Bar -->
+            <div id="questionTimerBarContainer" class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden -mt-1">
+              <div id="questionTimerProgressBar" class="bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 h-full transition-all duration-1000" style="width: 100%;"></div>
+            </div>
+
+            <!-- Question Navigation Top Bar -->
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span id="questionTypeBadge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  Multiple Choice
+                </span>
+                <span id="questionTimeBadge" class="text-xs font-mono text-slate-400">00:46</span>
+              </div>
+
+              <!-- Question Timer Countdown Pill -->
+              <div class="flex items-center gap-2">
+                <div id="questionTimerBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold border border-emerald-500/30 shadow-sm transition-all">
+                  <i class="fa-solid fa-stopwatch text-[11px]" id="questionTimerIcon"></i>
+                  <span>Sisa Waktu: <strong id="questionCountdownSec" class="font-extrabold">45s</strong></span>
+                </div>
+
+                <div class="flex items-center gap-1">
+                  <button id="btnPrevQuestion" title="Soal Sebelumnya" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs border border-slate-700 transition-colors">
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                  <span id="questionIndexBadge" class="text-xs font-medium text-slate-300 px-1">Soal 1 / 15</span>
+                  <button id="btnNextQuestion" title="Soal Berikutnya" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs border border-slate-700 transition-colors">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="text-sm font-semibold text-slate-100 leading-snug" id="questionText">
+              What is it called when someone sends or shares naked pictures of themselves?
+            </div>
+
+            <p id="multiSelectHelperText" class="hidden text-xs text-blue-400 font-medium">
+              <i class="fa-solid fa-circle-check mr-1"></i>Pilih semua jawaban yang benar (Multi-Select):
+            </p>
+
+            <!-- Choices Container -->
+            <div id="choicesContainer" class="flex flex-col gap-2 my-1">
+              <!-- Choices via JS -->
+            </div>
+
+            <!-- Feedback -->
+            <div id="feedbackContainer" class="hidden p-3 rounded-xl border text-xs leading-relaxed">
+              <div id="feedbackTitle" class="font-bold mb-1 flex items-center gap-1.5"></div>
+              <div id="feedbackText" class="text-slate-300"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center justify-between pt-2.5 border-t border-slate-800 mt-auto">
+              <button id="btnRewindFromCard" class="text-xs text-slate-400 hover:text-slate-200 flex items-center gap-1 font-medium transition-colors">
+                <i class="fa-solid fa-rotate-left"></i> Ulang Video
+
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button id="btnSubmitAnswer" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white shadow-lg shadow-blue-600/25 transition-all">
+                  Submit Jawaban
+                </button>
+                <button id="btnContinueVideo" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow-lg shadow-emerald-600/25 transition-all">
+                  Lanjut Video <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- NOTE CARD -->
+          <div id="noteStateCard" class="hidden flex-col gap-4 animate-fade-in">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                <i class="fa-solid fa-lightbulb mr-1"></i> Catatan Guru
+              </span>
+              <span id="noteTimeBadge" class="text-xs font-mono text-slate-400">08:48</span>
+            </div>
+
+            <div class="bg-sky-950/40 p-4 rounded-xl border border-sky-800/40 text-slate-200 text-sm leading-relaxed" id="noteContentText"></div>
+
+            <div class="flex justify-end pt-4 border-t border-slate-800 mt-auto">
+              <button id="btnDismissNote" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white shadow-lg shadow-sky-600/25 transition-all">
+                Paham, Lanjutkan <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- LESSON COMPLETED CARD -->
+          <div id="completedStateCard" class="hidden flex-col items-center justify-center text-center my-auto py-6 animate-fade-in">
+            <div class="w-16 h-16 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30 flex items-center justify-center text-3xl mb-3 shadow-lg shadow-blue-500/20">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-1">Materi & Kuis Selesai!</h3>
+            <p class="text-xs text-slate-400 mb-4">Seluruh jawaban Anda telah tersimpan dan siap dievaluasi oleh Super Admin.</p>
+
+            <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 w-full max-w-xs mb-4">
+              <span class="text-xs text-slate-400 uppercase font-semibold">Status Pengerjaan</span>
+              <div id="finalScoreDisplay" class="text-3xl font-extrabold text-blue-400 my-1">13 / 13</div>
+              <span id="finalScoreRatio" class="text-xs text-slate-400">Soal Telah Berhasil Dikerjakan</span>
+            </div>
+
+            <div class="flex gap-2 w-full max-w-xs">
+              <button id="btnRestartLesson" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition-colors">
+                <i class="fa-solid fa-rotate-left mr-1"></i> Ulangi
+              </button>
+              <button id="btnViewResults" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white shadow-lg shadow-blue-600/25 transition-all">
+                <i class="fa-solid fa-chart-simple mr-1"></i> Hasil
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TAB 2: ALL QUESTIONS LIST VIEW -->
+        <div id="allQuestionsListContainer" class="hidden bg-slate-900 rounded-2xl border border-slate-800 p-4 max-h-[460px] overflow-y-auto flex flex-col gap-2.5 shadow-xl">
+          <div class="flex items-center justify-between px-1 mb-1">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Daftar Semua Soal (Klik untuk Buka)</span>
+            <span class="text-[11px] text-blue-400 font-medium">15 Checkpoints</span>
+          </div>
+          <div id="allQuestionsFullList" class="flex flex-col gap-2.5">
+            <!-- Full questions rendered by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: CHECKPOINTS ROADMAP -->
+        <div id="checkpointsListContainer" class="hidden bg-slate-900 rounded-2xl border border-slate-800 p-4 max-h-[460px] overflow-y-auto flex flex-col gap-2 shadow-xl">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-1 mb-1">Timeline Roadmap</div>
+          <div id="checkpointsList" class="flex flex-col gap-2"></div>
+        </div>
+
+
+      </div>
+    </div>
+  </main>
+
+  <!-- SUPER ADMIN AUTH MODAL -->
+  <div id="superAdminAuthModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-base shadow-md shadow-blue-500/30">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-white">Akses Super Admin</h2>
+            <p class="text-xs text-slate-400">Autentikasi Guru / Super Administrator</p>
+          </div>
+        </div>
+        <button id="btnCloseSuperAdminAuth" class="text-slate-400 hover:text-white text-lg transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3.5 text-xs text-blue-200/90 leading-relaxed flex items-start gap-2.5">
+        <i class="fa-solid fa-shield-halved text-blue-400 text-sm mt-0.5"></i>
+        <div>
+          <strong class="text-blue-300 font-semibold">Area Terbatas:</strong> Kunci jawaban dan lembar pembahasan hanya dapat dibuka oleh <strong>Super Admin</strong>.
+        </div>
+      </div>
+
+      <form id="superAdminAuthForm" class="flex flex-col gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Password Super Admin</label>
+          <div class="relative">
+            <input id="superAdminPasswordInput" type="password" placeholder="Masukkan password (Default: admin123)" required
+                   class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 outline-none focus:border-blue-500 pr-10 transition-colors">
+            <button type="button" id="btnTogglePasswordVisibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-xs">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <div id="superAdminAuthError" class="hidden text-xs text-rose-400 font-semibold mt-1.5 flex items-center gap-1">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="superAdminAuthErrorText">Password salah! Silakan coba lagi.</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-800 mt-1">
+          <span class="text-[11px] text-slate-500">Default PIN: <strong class="text-slate-400 font-mono">admin123</strong></span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnCancelSuperAdminAuth" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition-colors">
+              Batal
+            </button>
+            <button type="submit" id="btnSubmitSuperAdminAuth" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white shadow-lg shadow-blue-600/25 transition-all flex items-center gap-1.5">
+              <i class="fa-solid fa-lock-open"></i> Buka Kunci
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ANSWER KEY MODAL (SUPER ADMIN PROTECTED) -->
+  <div id="answerKeyModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full p-6 max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-bold text-white">Kunci Jawaban & Panduan Guru</h2>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+                <i class="fa-solid fa-user-shield text-[11px]"></i> Super Admin
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">#ThinkTwice - Your Digital Footprint Matters (15 Checkpoints)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnLogoutSuperAdmin" title="Kunci Kembali Akses" class="text-xs text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 px-2.5 py-1.5 rounded-lg transition-colors flex items-center gap-1">
+            <i class="fa-solid fa-lock"></i>
+            <span class="hidden sm:inline">Kunci Kembali</span>
+          </button>
+          <button id="btnCloseAnswerKey" class="text-slate-400 hover:text-white text-lg transition-colors p-1"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <div id="answerKeyList" class="flex flex-col gap-3">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- GRADEBOOK MODAL -->
+  <div id="gradebookModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-4xl w-full p-6 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white text-sm">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-white">Student Gradebook & Analytics</h2>
+            <p class="text-xs text-slate-400">Classroom submissions & scores</p>
+          </div>
+        </div>
+        <button id="btnCloseGradebook" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+          <span class="text-xs text-slate-400 uppercase font-semibold">Total Submissions</span>
+          <div id="analyticsSubmissionsCount" class="text-2xl font-extrabold text-white mt-1">0</div>
+        </div>
+        <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+          <span class="text-xs text-slate-400 uppercase font-semibold">Average Class Score</span>
+          <div id="analyticsAvgScore" class="text-2xl font-extrabold text-emerald-400 mt-1">0%</div>
+        </div>
+        <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+          <span class="text-xs text-slate-400 uppercase font-semibold">Pass Rate (>= 70%)</span>
+          <div id="analyticsPassRate" class="text-2xl font-extrabold text-blue-400 mt-1">0%</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-slate-800/80 text-slate-400 uppercase font-semibold border-b border-slate-800">
+              <tr>
+                <th class="py-3 px-4">Student</th>
+                <th class="py-3 px-4">Score</th>
+                <th class="py-3 px-4">Correct / Total</th>
+                <th class="py-3 px-4">Watch %</th>
+                <th class="py-3 px-4">Submission Time</th>
+              </tr>
+            </thead>
+            <tbody id="gradebookTableBody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMBEDDED DATASET & LOGIC -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    const DEFAULT_LESSON = {
+      id: "6a78ed5862681401e1f384be",
+      title: "#ThinkTwice - Your Digital Footprint Matters",
+      description: "Potensi Kreatif interactive video lesson. Make any video your lesson. Learn how digital footprints impact your future reputation, career, and academics.",
+
+      author: "Eko Sulistiyono",
+      videoId: "9eSxZPu4oqQ",
+      videoDuration: 610,
+      events: [
+        {
+          id: "q1",
+          type: "multiple-choice",
+          time: 46.6,
+          question: "What is it called when someone sends or shares naked pictures of themselves?",
+          isMultiSelect: false,
+          choices: [
+            { id: "c1_1", text: "Nudeing", isCorrect: false },
+            { id: "c1_2", text: "Sexting", isCorrect: true },
+            { id: "c1_3", text: "Pixting", isCorrect: false }
+          ],
+          explanation: "Sexting refers to sending, receiving, or forwarding sexually explicit messages, photographs, or images."
+        },
+        {
+          id: "q2",
+          type: "multiple-choice",
+          time: 56.3,
+          question: "What % of teens admit to sexting?",
+          isMultiSelect: false,
+          choices: [
+            { id: "c2_1", text: "1 in 5 (20%)", isCorrect: true },
+            { id: "c2_2", text: "40%", isCorrect: false },
+            { id: "c2_3", text: "100%", isCorrect: false }
+          ],
+          explanation: "Studies show approximately 1 in 5 teens (around 20%) admit to having sent or received sexts."
+        },
+        {
+          id: "q3",
+          type: "multiple-choice",
+          time: 57.0,
+          question: "True or False: 40% of Teens send nude pictures.",
+          isMultiSelect: false,
+          choices: [
+            { id: "c3_1", text: "True", isCorrect: false },
+            { id: "c3_2", text: "False", isCorrect: true }
+          ],
+          explanation: "40% is an overestimate; true figures are around 20% (1 in 5)."
+        },
+        {
+          id: "q4",
+          type: "multiple-choice",
+          time: 104.6,
+          question: "Which of the following Apps are commonly used by Teens to send their messages? (Select all that apply)",
+          isMultiSelect: true,
+          choices: [
+            { id: "c4_1", text: "Snapchat", isCorrect: true },
+            { id: "c4_2", text: "Tumblr", isCorrect: true },
+            { id: "c4_3", text: "Facebook", isCorrect: true },
+            { id: "c4_4", text: "Instagram", isCorrect: true },
+            { id: "c4_5", text: "Email", isCorrect: false }
+          ],
+          explanation: "Social media and instant messaging apps like Snapchat, Instagram, and Facebook are the primary platforms."
+        },
+        {
+          id: "q5",
+          type: "multiple-choice",
+          time: 182.7,
+          question: "What you post on Social Media today will never have an effect on your life in the future.",
+          isMultiSelect: false,
+          choices: [
+            { id: "c5_1", text: "Oh it ABSOLUTELY WILL!", isCorrect: true },
+            { id: "c5_2", text: "No way - no one will ever know I sent those images.", isCorrect: false }
+          ],
+          explanation: "Digital footprints are permanent and searchable. Colleges and employers frequently screen candidates."
+        },
+        {
+          id: "q6",
+          type: "multiple-choice",
+          time: 183.5,
+          question: "Even college coaches check social media and drop recruits that seem questionable based on their postings.",
+          isMultiSelect: false,
+          choices: [
+            { id: "c6_1", text: "True", isCorrect: true },
+            { id: "c6_2", text: "False", isCorrect: false }
+          ],
+          explanation: "College admissions officers and athletic coaches routinely vet prospects' social media history."
+        },
+        {
+          id: "q7",
+          type: "multiple-choice",
+          time: 251.5,
+          question: "How many people are you interacting with on social media?",
+          isMultiSelect: false,
+          choices: [
+            { id: "c7_1", text: "A small group of people", isCorrect: false },
+            { id: "c7_2", text: "A couple friends", isCorrect: false },
+            { id: "c7_3", text: "It is unknown, anyone can spread it after they get it", isCorrect: true }
+          ],
+          explanation: "Once content is published or sent, you lose control over who captures or forwards it."
+        },
+        {
+          id: "q8",
+          type: "multiple-choice",
+          time: 338.6,
+          question: "What is the possible range of punishment for sending or possessing naked pictures of minors?",
+          isMultiSelect: false,
+          choices: [
+            { id: "c8_1", text: "10-30 years in prison", isCorrect: true },
+            { id: "c8_2", text: "Life in Prison", isCorrect: false },
+            { id: "c8_3", text: "A couple years in prison", isCorrect: false },
+            { id: "c8_4", text: "No Penalty", isCorrect: false }
+          ],
+          explanation: "Possession or distribution of illicit minor photos can be charged as a serious felony carrying 10-30 years."
+        },
+        {
+          id: "q9",
+          type: "multiple-choice",
+          time: 350.0,
+          question: "Even if you didn't do jail time, you can still become ____________?",
+          isMultiSelect: false,
+          choices: [
+            { id: "c9_1", text: "A pedophile", isCorrect: false },
+            { id: "c9_2", text: "A sextoholic", isCorrect: false },
+            { id: "c9_3", text: "A registered sex offender", isCorrect: true }
+          ],
+          explanation: "A conviction can result in mandatory lifetime registration as a sex offender."
+        },
+        {
+          id: "q10",
+          type: "multiple-choice",
+          time: 361.3,
+          question: "Your digital footprint can impact which areas of your life? (Click all that apply)",
+          isMultiSelect: true,
+          choices: [
+            { id: "c10_1", text: "Future Job & Career", isCorrect: true },
+            { id: "c10_2", text: "Academics & College Acceptance", isCorrect: true },
+            { id: "c10_3", text: "Reputation & Relationships", isCorrect: true }
+          ],
+          explanation: "Your digital footprint impacts nearly all aspects of your adult life, education, and career prospects."
+        },
+        {
+          id: "q11",
+          type: "multiple-choice",
+          time: 433.4,
+          question: "True or False: What you post on social media is always an accurate depiction of who you are as a person.",
+          isMultiSelect: false,
+          choices: [
+            { id: "c11_1", text: "True", isCorrect: false },
+            { id: "c11_2", text: "False", isCorrect: true }
+          ],
+          explanation: "Social media often portrays exaggerated, impulsive, or filtered snippets rather than complete character."
+        },
+        {
+          id: "q12",
+          type: "multiple-choice",
+          time: 504.8,
+          question: "In the future, can social media posts possibly cost you your job?",
+          isMultiSelect: false,
+          choices: [
+            { id: "c12_1", text: "No", isCorrect: false },
+            { id: "c12_2", text: "Yes", isCorrect: true }
+          ],
+          explanation: "Countless individuals have lost employment or job offers due to inappropriate posts or comments."
+        },
+        {
+          id: "n1",
+          type: "note",
+          time: 528.6,
+          title: "Instructor Rule of Thumb",
+          note: "💡 Good way to spot-check yourself before posting: 'Would I feel comfortable showing this to my Grandmother?' If not, don't post it!"
+        },
+        {
+          id: "q13",
+          type: "multiple-choice",
+          time: 561.9,
+          question: "Ultimately, who can see your posts?",
+          isMultiSelect: false,
+          choices: [
+            { id: "c13_1", text: "Anyone with access to the internet", isCorrect: true },
+            { id: "c13_2", text: "No one, I block everyone", isCorrect: false }
+          ],
+          explanation: "Screenshots and archives mean anything online can eventually be seen by anyone."
+        },
+        {
+          id: "n2",
+          type: "note",
+          time: 600.0,
+          title: "Key Takeaway",
+          note: "🛡️ THINK TWICE before you post, send, or share anything online! Protect your future digital identity."
+        }
+      ]
+    };
+
+    let player = null;
+    let currentLesson = DEFAULT_LESSON;
+    let currentEventIndex = null;
+    let studentAnswers = {};
+    let answeredEvents = new Set();
+    let maxWatchedTime = 0;
+    let timeTrackerInterval = null;
+    let isVideoPausedForEvent = false;
+    let isSeeking = false;
+    let preventSkipping = true;
+    let tempSelectedChoices = [];
+
+    function formatTime(sec) {
+      if (isNaN(sec) || sec < 0) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    let allAvailableLessons = [];
+    let hasLoadedInitialLesson = false;
+
+    function initLessons() {
+      if (window.__INITIAL_LESSONS__ && Array.isArray(window.__INITIAL_LESSONS__) && window.__INITIAL_LESSONS__.length > 0) {
+        allAvailableLessons = window.__INITIAL_LESSONS__;
+        populateLessonDropdown(allAvailableLessons);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetId = urlParams.get('lessonId') || window.__TARGET_LESSON_ID__;
+        const targetLesson = targetId ? allAvailableLessons.find(l => l.id === targetId) : null;
+        loadLesson(targetLesson || allAvailableLessons[0]);
+        hasLoadedInitialLesson = true;
+        return;
+      }
+
+      fetch('/api/lessons')
+        .then(r => r.json())
+        .then(lessons => {
+          if (Array.isArray(lessons) && lessons.length > 0) {
+            allAvailableLessons = lessons;
+            populateLessonDropdown(lessons);
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const targetId = urlParams.get('lessonId');
+            const targetLesson = targetId ? lessons.find(l => l.id === targetId) : null;
+            loadLesson(targetLesson || lessons[0]);
+            hasLoadedInitialLesson = true;
+          } else {
+            loadLesson(DEFAULT_LESSON);
+          }
+        })
+        .catch(() => loadLesson(DEFAULT_LESSON));
+    }
+
+
+    function onYouTubeIframeAPIReady() {
+      if (!hasLoadedInitialLesson) {
+        initLessons();
+      } else if (currentLesson && currentLesson.videoId) {
+        initYouTubePlayer(currentLesson.videoId);
+      }
+    }
+
+    function populateLessonDropdown(lessons) {
+      const wrapper = document.getElementById('lessonSelectorWrapper');
+      const select = document.getElementById('lessonSelectDropdown');
+      if (!select) return;
+      if (lessons.length > 1) {
+        if (wrapper) wrapper.classList.remove('hidden');
+        select.innerHTML = '';
+        lessons.forEach((l, idx) => {
+          const opt = document.createElement('option');
+          opt.value = l.id;
+          opt.textContent = `${idx + 1}. ${l.title}`;
+          select.appendChild(opt);
+        });
+        select.addEventListener('change', (e) => {
+          const chosen = allAvailableLessons.find(l => l.id === e.target.value);
+          if (chosen) {
+            loadLesson(chosen);
+          }
+        });
+      } else {
+        if (wrapper) wrapper.classList.add('hidden');
+      }
+    }
+
+    function initYouTubePlayer(videoId) {
+      const iframeEl = document.getElementById('youtubePlayer');
+      if (window.YT && window.YT.Player) {
+        try {
+          if (player && typeof player.loadVideoById === 'function') {
+            player.loadVideoById(videoId);
+          } else if (!player) {
+            player = new YT.Player('youtubePlayer', {
+              events: {
+                onReady: (e) => {
+                  const dur = player.getDuration() || (currentLesson && currentLesson.videoDuration) || 610;
+                  document.getElementById('durationDisplay').textContent = formatTime(dur);
+                  startTimeTracker();
+                },
+                onStateChange: (e) => {
+                  const icon = document.getElementById('playIcon');
+                  if (e.data === YT.PlayerState.PLAYING) {
+                    icon.className = 'fa-solid fa-pause text-sm';
+                  } else {
+                    icon.className = 'fa-solid fa-play text-sm ml-0.5';
+                  }
+                  if (e.data === YT.PlayerState.ENDED) handleLessonCompleted();
+                }
+              }
+            });
+          }
+        } catch (err) {
+          console.warn('YT Player init:', err);
+          if (iframeEl) iframeEl.src = `https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&rel=0&modestbranding=1`;
+        }
+      } else if (iframeEl) {
+        iframeEl.src = `https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&rel=0&modestbranding=1`;
+      }
+    }
+
+    function loadLesson(lesson) {
+      currentLesson = lesson;
+      studentAnswers = {};
+      answeredEvents = new Set();
+      maxWatchedTime = 0;
+      isVideoPausedForEvent = false;
+
+      const select = document.getElementById('lessonSelectDropdown');
+      if (select && lesson.id) select.value = lesson.id;
+
+      document.getElementById('lessonTitle').textContent = lesson.title;
+      document.getElementById('lessonDesc').textContent = lesson.description || '';
+      document.getElementById('lessonAuthorBadge').innerHTML = `<i class="fa-solid fa-chalkboard-user mr-1 text-slate-500"></i>Teacher: ${lesson.author || 'Instructor'}`;
+      
+      const qCount = (lesson.events || []).filter(e => e.type === 'multiple-choice').length;
+      const notesCount = (lesson.events || []).filter(e => e.type === 'note').length;
+      
+      const totalQEl = document.getElementById('statTotalQuestions');
+      if (totalQEl) totalQEl.textContent = qCount;
+      
+      const allQBadge = document.getElementById('allQuestionsCountBadge');
+      if (allQBadge) allQBadge.textContent = (lesson.events || []).length;
+
+      const checkBadge = document.getElementById('checkpointsCountBadge');
+      if (checkBadge) checkBadge.textContent = (lesson.events || []).length;
+      
+      const vidIdEl = document.getElementById('videoIdDisplayText');
+      if (vidIdEl) vidIdEl.textContent = lesson.videoId;
+
+      const firstQ = (lesson.events || [])[0];
+      const firstQTime = firstQ ? formatTime(firstQ.time) : '00:00';
+
+      const btnJump = document.getElementById('btnJumpFirstQuestion');
+      if (btnJump) {
+        btnJump.innerHTML = `<i class="fa-solid fa-play"></i> Buka Soal 1 (${firstQTime})`;
+      }
+
+      const idleSummary = document.getElementById('idleSummaryCountsText');
+      if (idleSummary) {
+        idleSummary.innerHTML = `<i class="fa-solid fa-list-check mr-1"></i>Total ${qCount} Pertanyaan Kuis${notesCount > 0 ? ` & ${notesCount} Catatan Guru` : ''}`;
+      }
+
+      updateStats();
+      initYouTubePlayer(lesson.videoId);
+
+      renderTimelineMarkers();
+      renderCheckpointsList();
+      renderAllQuestionsTab();
+      showIdleCard();
+      updateNextCheckpointText(0);
+    }
+
+
+    // Initialize immediately on load
+    initLessons();
+
+
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('skipWarningToast');
+      const text = document.getElementById('skipWarningText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    function startTimeTracker() {
+      if (timeTrackerInterval) clearInterval(timeTrackerInterval);
+      timeTrackerInterval = setInterval(() => {
+        if (!player || typeof player.getCurrentTime !== 'function') return;
+        const cur = player.getCurrentTime();
+        const dur = player.getDuration() || currentLesson.videoDuration || 610;
+
+        document.getElementById('currentTimeDisplay').textContent = formatTime(cur);
+        document.getElementById('durationDisplay').textContent = formatTime(dur);
+        document.getElementById('unlockedTimeDisplay').textContent = formatTime(maxWatchedTime);
+
+        // Update timeline progress bars
+        const curPct = Math.min(100, (cur / dur) * 100);
+        const unlockedPct = Math.min(100, (maxWatchedTime / dur) * 100);
+        document.getElementById('timelineProgress').style.width = `${curPct}%`;
+        const limitBar = document.getElementById('timelineWatchedLimit');
+        if (limitBar) limitBar.style.width = `${unlockedPct}%`;
+
+        // STRICT SKIP PREVENTION: If player skips forward beyond maxWatchedTime + 0.8s
+        if (preventSkipping && !isSeeking) {
+          // If video is locked on an active question but somehow playing:
+          if (isVideoPausedForEvent && currentEventIndex !== null) {
+            const evTarget = currentLesson.events[currentEventIndex].time;
+            if (cur > evTarget + 0.1 || (player.getPlayerState && player.getPlayerState() === YT.PlayerState.PLAYING)) {
+              player.pauseVideo();
+              player.seekTo(evTarget, true);
+              return;
+            }
+          }
+
+          if (cur > maxWatchedTime + 0.9) {
+            player.seekTo(maxWatchedTime, true);
+            showToast('🔒 Video terkunci! Dilarang melompat maju atau men-drag timeline.');
+            return;
+          }
+          if (cur > maxWatchedTime) {
+            maxWatchedTime = cur;
+          }
+        }
+
+        checkInteractiveEvents(cur);
+        updateNextCheckpointText(cur);
+      }, 100);
+    }
+
+    function checkInteractiveEvents(cur) {
+      if (!currentLesson || isVideoPausedForEvent) return;
+      for (let i = 0; i < currentLesson.events.length; i++) {
+        const ev = currentLesson.events[i];
+        // Trigger precisely at the checkpoint timing
+        if (cur >= (ev.time - 0.25) && cur <= (ev.time + 0.9) && !answeredEvents.has(ev.id)) {
+          triggerEvent(i);
+          break;
+        }
+      }
+    }
+
+    function triggerEvent(index) {
+      currentEventIndex = index;
+      const ev = currentLesson.events[index];
+      isVideoPausedForEvent = true;
+
+      // Cap max watched time at checkpoint timestamp until completed
+      if (maxWatchedTime < ev.time) maxWatchedTime = ev.time;
+
+      if (player && typeof player.pauseVideo === 'function') {
+        player.pauseVideo();
+        player.seekTo(ev.time, true);
+      }
+      document.getElementById('videoLockOverlay').classList.remove('hidden');
+      switchTab('interaction');
+
+      if (ev.type === 'multiple-choice') renderQuestionCard(ev, index);
+      else if (ev.type === 'note') renderNoteCard(ev);
+
+      highlightActiveMarker(ev.id);
+    }
+
+    let questionTimerDuration = 45;
+    let questionTimerInterval = null;
+    let questionSecondsLeft = 45;
+    let audioCtx = null;
+
+    function playBeep(freq = 440, type = 'sine', duration = 0.15) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // Timer selector event listener
+    const timerDurationSelect = document.getElementById('timerDurationSelect');
+    if (timerDurationSelect) {
+      timerDurationSelect.addEventListener('change', (e) => {
+        questionTimerDuration = parseInt(e.target.value, 10);
+        showToast(`⏱️ Timer soal diatur ke: ${questionTimerDuration > 0 ? questionTimerDuration + ' Detik' : 'Tanpa Batas'}`);
+      });
+    }
+
+    function startQuestionTimer() {
+      if (questionTimerInterval) clearInterval(questionTimerInterval);
+      const timerBadge = document.getElementById('questionTimerBadge');
+      const timerText = document.getElementById('questionCountdownSec');
+      const progressBar = document.getElementById('questionTimerProgressBar');
+
+      if (questionTimerDuration <= 0) {
+        if (timerBadge) timerBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 font-mono text-xs border border-slate-700 shadow-sm';
+        if (timerText) timerText.textContent = '∞ Bebas';
+        if (progressBar) progressBar.style.width = '100%';
+        return;
+      }
+
+      questionSecondsLeft = questionTimerDuration;
+      if (timerBadge) timerBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold border border-emerald-500/30 shadow-sm transition-all';
+      if (timerText) timerText.textContent = `${questionSecondsLeft}s`;
+      if (progressBar) progressBar.style.width = '100%';
+
+      playBeep(587.33, 'triangle', 0.2); // Ding sound on question start
+
+      questionTimerInterval = setInterval(() => {
+        questionSecondsLeft--;
+        const pct = Math.max(0, (questionSecondsLeft / questionTimerDuration) * 100);
+        if (progressBar) progressBar.style.width = `${pct}%`;
+
+        if (timerText) timerText.textContent = `${questionSecondsLeft}s`;
+
+        if (questionSecondsLeft <= 10 && questionSecondsLeft > 0) {
+          if (timerBadge) timerBadge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/25 text-rose-300 font-mono text-xs font-bold border border-rose-500/50 shadow-sm animate-pulse transition-all';
+          playBeep(440, 'sine', 0.1); // Warning beep on 10s countdown
+        }
+
+        if (questionSecondsLeft <= 0) {
+          clearInterval(questionTimerInterval);
+          handleQuestionTimeOut();
+        }
+      }, 1000);
+    }
+
+    function stopQuestionTimer() {
+      if (questionTimerInterval) {
+        clearInterval(questionTimerInterval);
+        questionTimerInterval = null;
+      }
+    }
+
+    function handleQuestionTimeOut() {
+      stopQuestionTimer();
+      playBeep(220, 'sawtooth', 0.35); // Buzzer sound on timeout
+      showToast('⏰ Waktu menjawab habis!');
+
+      if (currentEventIndex === null) return;
+      const event = currentLesson.events[currentEventIndex];
+      if (!event || event.type !== 'multiple-choice') return;
+
+      // If student has selected choices, submit them automatically
+      if (tempSelectedChoices.length > 0) {
+        document.getElementById('btnSubmitAnswer').click();
+        return;
+      }
+
+      // If no choice was selected in time
+      answeredEvents.add(event.id);
+      studentAnswers[event.id] = null; // No answer recorded
+
+      // Lock buttons cleanly without revealing correct answers
+      document.querySelectorAll('#choicesContainer .choice-btn').forEach(btn => {
+        btn.disabled = true;
+        btn.classList.add('opacity-50');
+      });
+
+      const fb = document.getElementById('feedbackContainer');
+      fb.classList.remove('hidden');
+      fb.className = 'p-3 rounded-xl border text-xs leading-relaxed bg-slate-800/80 border-slate-700 text-slate-300';
+      document.getElementById('feedbackTitle').innerHTML = `<i class="fa-solid fa-clock text-amber-400"></i> Waktu Menjawab Selesai (0s)`;
+      document.getElementById('feedbackText').innerHTML = `Waktu pengerjaan untuk pertanyaan ini telah selesai. Jawaban Anda tercatat kosong.`;
+
+      document.getElementById('btnSubmitAnswer').classList.add('hidden');
+      document.getElementById('btnContinueVideo').classList.remove('hidden');
+
+      updateMarkerStatus(event.id, true);
+      updateStats();
+      renderCheckpointsList();
+    }
+
+    function renderQuestionCard(event, index) {
+      hideAllCards();
+      const card = document.getElementById('questionStateCard');
+      if (card) {
+        card.classList.remove('hidden');
+        card.classList.add('flex');
+      }
+
+      document.getElementById('questionTypeBadge').textContent = event.isMultiSelect ? 'Multi-Select Quiz' : 'Multiple Choice';
+      document.getElementById('questionTimeBadge').textContent = formatTime(event.time);
+      
+      const qNum = index + 1;
+      const totalQ = currentLesson.events.length;
+      const qBadge = document.getElementById('questionIndexBadge');
+      if (qBadge) qBadge.textContent = `Soal ${qNum} / ${totalQ}`;
+      document.getElementById('questionText').innerHTML = event.question;
+
+      const multiHelper = document.getElementById('multiSelectHelperText');
+      if (multiHelper) {
+        if (event.isMultiSelect) multiHelper.classList.remove('hidden');
+        else multiHelper.classList.add('hidden');
+      }
+
+      const container = document.getElementById('choicesContainer');
+      container.innerHTML = '';
+      tempSelectedChoices = [];
+
+      event.choices.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = `choice-btn w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-xs text-slate-200 flex items-start gap-2.5 transition-all cursor-pointer`;
+        btn.dataset.choiceId = c.id;
+        btn.innerHTML = `<i class="fa-regular ${event.isMultiSelect ? 'fa-square' : 'fa-circle'} mt-0.5 text-slate-400"></i><span class="flex-1">${c.text}</span>`;
+        btn.addEventListener('click', () => handleChoiceClick(c.id, event.isMultiSelect));
+        container.appendChild(btn);
+      });
+
+      document.getElementById('feedbackContainer').classList.add('hidden');
+      document.getElementById('btnSubmitAnswer').classList.remove('hidden');
+      document.getElementById('btnContinueVideo').classList.add('hidden');
+
+      // Start the answering countdown timer
+      startQuestionTimer();
+    }
+
+
+    function renderNoteCard(event) {
+      hideAllCards();
+      const card = document.getElementById('noteStateCard');
+      if (card) {
+        card.classList.remove('hidden');
+        card.classList.add('flex');
+      }
+      document.getElementById('noteTimeBadge').textContent = formatTime(event.time);
+      document.getElementById('noteContentText').innerHTML = `
+        <div class="font-bold text-sky-300 mb-1">${event.title || 'Catatan Guru'}</div>
+        <div class="text-slate-200">${event.note}</div>
+      `;
+    }
+
+
+    function handleChoiceClick(choiceId, isMultiSelect) {
+      if (isMultiSelect) {
+        const idx = tempSelectedChoices.indexOf(choiceId);
+        if (idx > -1) tempSelectedChoices.splice(idx, 1);
+        else tempSelectedChoices.push(choiceId);
+      } else {
+        tempSelectedChoices = [choiceId];
+      }
+
+      document.querySelectorAll('#choicesContainer .choice-btn').forEach(btn => {
+        const id = btn.dataset.choiceId;
+        const isSel = tempSelectedChoices.includes(id);
+        const icon = btn.querySelector('i');
+        if (isSel) {
+          btn.classList.add('choice-selected');
+          icon.className = isMultiSelect ? 'fa-solid fa-square-check mt-0.5 text-blue-400' : 'fa-solid fa-circle-dot mt-0.5 text-blue-400';
+        } else {
+          btn.classList.remove('choice-selected');
+          icon.className = isMultiSelect ? 'fa-regular fa-square mt-0.5 text-slate-400' : 'fa-regular fa-circle mt-0.5 text-slate-400';
+        }
+      });
+    }
+
+    document.getElementById('btnSubmitAnswer').addEventListener('click', () => {
+      if (currentEventIndex === null) return;
+      const event = currentLesson.events[currentEventIndex];
+      if (!event || event.type !== 'multiple-choice') return;
+
+      if (tempSelectedChoices.length === 0) {
+        alert('Silakan pilih salah satu opsi jawaban sebelum mengirimkan jawaban.');
+        return;
+      }
+
+      stopQuestionTimer();
+
+      const answerValue = event.isMultiSelect ? [...tempSelectedChoices] : tempSelectedChoices[0];
+      studentAnswers[event.id] = answerValue;
+      answeredEvents.add(event.id);
+
+      playBeep(659.25, 'sine', 0.2); // Neutral confirmation tone
+
+      // Neutral lock on choices - DO NOT reveal correct / wrong answer
+      document.querySelectorAll('#choicesContainer .choice-btn').forEach(btn => {
+        btn.disabled = true;
+        const cId = btn.dataset.choiceId;
+        const isSelected = tempSelectedChoices.includes(cId);
+        if (isSelected) {
+          btn.className = 'choice-btn w-full text-left p-3 rounded-xl border border-blue-500 bg-blue-500/20 text-xs text-blue-200 flex items-start gap-2.5';
+          btn.querySelector('i').className = event.isMultiSelect ? 'fa-solid fa-square-check mt-0.5 text-blue-400' : 'fa-solid fa-circle-dot mt-0.5 text-blue-400';
+        } else {
+          btn.className = 'choice-btn w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/60 opacity-60 text-xs text-slate-400 flex items-start gap-2.5';
+        }
+      });
+
+      // Confirmation feedback message - No answer leak!
+      const fb = document.getElementById('feedbackContainer');
+      fb.classList.remove('hidden');
+      fb.className = 'p-3.5 rounded-xl border text-xs leading-relaxed bg-blue-950/40 border-blue-800/60 text-blue-200';
+      document.getElementById('feedbackTitle').innerHTML = `<i class="fa-solid fa-circle-check text-blue-400"></i> Jawaban Berhasil Disimpan`;
+      document.getElementById('feedbackText').innerHTML = `Jawaban Anda telah tersimpan ke dalam sistem. Silakan klik tombol <strong>"Lanjut Video"</strong> di bawah untuk melanjutkan pembelajaran.`;
+
+      document.getElementById('btnSubmitAnswer').classList.add('hidden');
+      document.getElementById('btnContinueVideo').classList.remove('hidden');
+
+      updateMarkerStatus(event.id, true);
+      updateStats();
+      renderCheckpointsList();
+    });
+
+
+    document.getElementById('btnContinueVideo').addEventListener('click', continuePlayback);
+    document.getElementById('btnDismissNote').addEventListener('click', () => {
+      if (currentEventIndex !== null) {
+        answeredEvents.add(currentLesson.events[currentEventIndex].id);
+        updateMarkerStatus(currentLesson.events[currentEventIndex].id, true);
+        renderCheckpointsList();
+      }
+      continuePlayback();
+    });
+
+    function continuePlayback() {
+      stopQuestionTimer();
+      isVideoPausedForEvent = false;
+      tempSelectedChoices = [];
+      document.getElementById('videoLockOverlay').classList.add('hidden');
+      showIdleCard();
+      if (player && typeof player.playVideo === 'function') player.playVideo();
+    }
+
+    function rewatchSection() {
+      stopQuestionTimer();
+      if (!currentLesson || !player) return;
+      const cur = player.getCurrentTime();
+      let target = 0;
+      for (let i = 0; i < currentLesson.events.length; i++) {
+        const ev = currentLesson.events[i];
+        if (ev.time < cur - 1) target = ev.time + 1;
+      }
+      isVideoPausedForEvent = false;
+      document.getElementById('videoLockOverlay').classList.add('hidden');
+      showIdleCard();
+      player.seekTo(target, true);
+      player.playVideo();
+    }
+
+    document.getElementById('btnRewindFromCard').addEventListener('click', rewatchSection);
+    document.getElementById('btnRewindSection').addEventListener('click', rewatchSection);
+    document.getElementById('btnRewind10').addEventListener('click', () => {
+      if (!player) return;
+      player.seekTo(Math.max(0, player.getCurrentTime() - 10), true);
+    });
+
+    document.getElementById('btnPlayPause').addEventListener('click', () => {
+      if (!player || typeof player.getPlayerState !== 'function') return;
+      if (isVideoPausedForEvent) {
+        showToast('🔒 Silakan selesaikan soal aktif di panel kanan terlebih dahulu.');
+        return;
+      }
+      if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+      else player.playVideo();
+    });
+
+    function renderTimelineMarkers() {
+      const container = document.getElementById('timelineMarkersContainer');
+      container.innerHTML = '';
+      const dur = currentLesson.videoDuration || 610;
+
+      currentLesson.events.forEach((ev, idx) => {
+        const pin = document.createElement('div');
+        const pct = Math.min(100, Math.max(0, (ev.time / dur) * 100));
+        pin.className = `timeline-marker ${ev.type === 'multiple-choice' ? 'marker-question' : 'marker-note'}`;
+        pin.id = `marker-${ev.id}`;
+        pin.style.left = `${pct}%`;
+        pin.title = `${formatTime(ev.time)}: ${ev.type === 'multiple-choice' ? 'Soal' : 'Catatan'}`;
+        pin.addEventListener('click', (e) => {
+          e.stopPropagation();
+          // STRICT RULE: Only allow clicking marker if already answered or already reached
+          if (answeredEvents.has(ev.id) || ev.time <= maxWatchedTime + 0.5) {
+            player.seekTo(ev.time, true);
+            triggerEvent(idx);
+          } else {
+            showToast(`🔒 Checkpoint ${idx + 1} (${formatTime(ev.time)}) terkunci! Tonton video sampai menit ini.`);
+          }
+        });
+        container.appendChild(pin);
+      });
+    }
+
+    function updateMarkerStatus(eventId, isAnswered) {
+      const m = document.getElementById(`marker-${eventId}`);
+      if (m && isAnswered) {
+        m.classList.remove('marker-question', 'marker-active');
+        m.classList.add('marker-answered');
+      }
+    }
+
+    function highlightActiveMarker(eventId) {
+      document.querySelectorAll('.timeline-marker').forEach(m => m.classList.remove('marker-active'));
+      const active = document.getElementById(`marker-${eventId}`);
+      if (active) active.classList.add('marker-active');
+    }
+
+    document.getElementById('timelineContainer').addEventListener('click', (e) => {
+      if (!player) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = (e.clientX - rect.left) / rect.width;
+      const dur = player.getDuration() || currentLesson.videoDuration || 610;
+      const target = pct * dur;
+
+      // STRICT SKIP PREVENTION: Block clicking ahead of max watched time
+      if (preventSkipping && target > maxWatchedTime + 0.8) {
+        showToast('🔒 Dilarang melompat maju! Anda hanya dapat mengulang ke belakang.');
+        return;
+      }
+      player.seekTo(target, true);
+    });
+
+    function renderCheckpointsList() {
+      const list = document.getElementById('checkpointsList');
+      list.innerHTML = '';
+
+      currentLesson.events.forEach((ev, idx) => {
+        const isAnswered = answeredEvents.has(ev.id);
+        const item = document.createElement('div');
+        item.className = `p-3 rounded-xl border flex items-center justify-between text-xs transition-all cursor-pointer ${
+          isAnswered ? 'bg-slate-800/40 border-emerald-900/40 text-slate-300' : 'bg-slate-800/80 border-slate-700 hover:border-slate-600 text-slate-200'
+        }`;
+        const icon = ev.type === 'multiple-choice'
+          ? (isAnswered ? '<i class="fa-solid fa-circle-check text-emerald-400"></i>' : '<i class="fa-solid fa-circle-question text-amber-400"></i>')
+          : '<i class="fa-solid fa-lightbulb text-sky-400"></i>';
+        const title = ev.type === 'multiple-choice' ? ev.question.replace(/<[^>]*>?/gm, '') : (ev.title || 'Catatan Guru');
+        item.innerHTML = `<div class="flex items-center gap-2.5 overflow-hidden pr-2"><span class="text-sm">${icon}</span><span class="truncate font-medium">${title}</span></div><span class="font-mono text-slate-400 shrink-0">${formatTime(ev.time)}</span>`;
+        item.addEventListener('click', () => {
+          if (isAnswered || ev.time <= maxWatchedTime + 0.5) {
+            player.seekTo(ev.time, true);
+            triggerEvent(idx);
+          } else {
+            showToast(`🔒 Checkpoint #${idx + 1} (${formatTime(ev.time)}) belum tercapai. Tonton video secara berurutan.`);
+          }
+        });
+        list.appendChild(item);
+      });
+    }
+
+    function hideAllCards() {
+      ['idleStateCard', 'questionStateCard', 'noteStateCard', 'completedStateCard'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+    }
+
+    function showIdleCard() {
+      hideAllCards();
+      const el = document.getElementById('idleStateCard');
+      if (el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+    }
+
+    function updateNextCheckpointText(cur) {
+      if (!currentLesson) return;
+      const next = currentLesson.events.find(e => e.time > cur && !answeredEvents.has(e.id));
+      const countdownText = document.getElementById('nextQuestionCountdownText');
+      const countdownBar = document.getElementById('nextQuestionCountdownBar');
+      const idleCur = document.getElementById('idleCurrentTime');
+      const idleTarget = document.getElementById('idleTargetTime');
+
+      if (idleCur) idleCur.textContent = formatTime(cur);
+
+      if (next) {
+        if (countdownText) countdownText.textContent = formatTime(next.time);
+        if (idleTarget) idleTarget.textContent = formatTime(next.time);
+
+        let prevTime = 0;
+        const prevEvents = currentLesson.events.filter(e => e.time < next.time);
+        if (prevEvents.length > 0) prevTime = prevEvents[prevEvents.length - 1].time;
+        const segmentDuration = Math.max(1, next.time - prevTime);
+        const segmentProgress = Math.min(100, Math.max(0, ((cur - prevTime) / segmentDuration) * 100));
+        if (countdownBar) countdownBar.style.width = `${segmentProgress}%`;
+      } else {
+        if (countdownText) countdownText.textContent = 'Selesai ✓';
+        if (idleTarget) idleTarget.textContent = formatTime(currentLesson.videoDuration || 300);
+        if (countdownBar) countdownBar.style.width = '100%';
+      }
+    }
+
+
+
+    function updateStats() {
+      if (!currentLesson) return;
+      const qs = currentLesson.events.filter(e => e.type === 'multiple-choice');
+      const answered = qs.filter(q => answeredEvents.has(q.id));
+      document.getElementById('statCurrentScore').textContent = `${answered.length} / ${qs.length} Terjawab`;
+      document.getElementById('statProgressPercent').textContent = `${qs.length > 0 ? Math.round((answered.length / qs.length) * 100) : 100}%`;
+    }
+
+
+    function switchTab(tab) {
+      const btnInteraction = document.getElementById('tabInteractionBtn');
+      const btnAllQ = document.getElementById('tabAllQuestionsBtn');
+      const btnCheckpoints = document.getElementById('tabCheckpointsBtn');
+      const containerInteraction = document.getElementById('activeInteractionContainer');
+      const containerAllQ = document.getElementById('allQuestionsListContainer');
+      const containerCheckpoints = document.getElementById('checkpointsListContainer');
+
+      // Reset all buttons
+      [btnInteraction, btnAllQ, btnCheckpoints].forEach(b => {
+        if (b) b.className = 'flex-1 py-2 px-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-colors text-center';
+      });
+      // Hide all containers
+      [containerInteraction, containerAllQ, containerCheckpoints].forEach(c => {
+        if (c) c.classList.add('hidden');
+      });
+
+      if (tab === 'interaction') {
+        btnInteraction.className = 'flex-1 py-2 px-2.5 rounded-lg bg-blue-600 text-white transition-all shadow-sm text-center';
+        containerInteraction.classList.remove('hidden');
+      } else if (tab === 'all') {
+        btnAllQ.className = 'flex-1 py-2 px-2.5 rounded-lg bg-blue-600 text-white transition-all shadow-sm text-center';
+        containerAllQ.classList.remove('hidden');
+        renderAllQuestionsTab();
+      } else if (tab === 'checkpoints') {
+        btnCheckpoints.className = 'flex-1 py-2 px-2.5 rounded-lg bg-blue-600 text-white transition-all shadow-sm text-center';
+        containerCheckpoints.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('tabInteractionBtn').addEventListener('click', () => switchTab('interaction'));
+    document.getElementById('tabAllQuestionsBtn').addEventListener('click', () => switchTab('all'));
+    document.getElementById('tabCheckpointsBtn').addEventListener('click', () => switchTab('checkpoints'));
+
+    // Direct Jump Buttons
+    document.getElementById('btnJumpFirstQuestion').addEventListener('click', () => {
+      if (currentLesson && currentLesson.events.length > 0) {
+        if (player && typeof player.seekTo === 'function') player.seekTo(currentLesson.events[0].time, true);
+        triggerEvent(0);
+      }
+    });
+
+    document.getElementById('btnViewAllQuestionsDirect').addEventListener('click', () => {
+      switchTab('all');
+    });
+
+    // Question Navigation (Prev / Next)
+    document.getElementById('btnPrevQuestion').addEventListener('click', () => {
+      if (currentEventIndex !== null && currentEventIndex > 0) {
+        triggerEvent(currentEventIndex - 1);
+      }
+    });
+
+    document.getElementById('btnNextQuestion').addEventListener('click', () => {
+      if (currentEventIndex !== null && currentEventIndex < currentLesson.events.length - 1) {
+        triggerEvent(currentEventIndex + 1);
+      }
+    });
+
+    // Render Tab 2: All Questions Tab
+    function renderAllQuestionsTab() {
+      const container = document.getElementById('allQuestionsFullList');
+      container.innerHTML = '';
+
+      currentLesson.events.forEach((ev, idx) => {
+        const isAnswered = answeredEvents.has(ev.id);
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-xl border flex flex-col gap-2 transition-all ${
+          isAnswered ? 'bg-slate-800/40 border-emerald-800/50' : 'bg-slate-800/90 border-slate-700 hover:border-blue-500/70'
+        }`;
+
+        const badge = ev.type === 'multiple-choice'
+          ? `<span class="px-2 py-0.5 rounded text-[11px] font-bold ${isAnswered ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">Soal #${idx + 1} (${formatTime(ev.time)})</span>`
+          : `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-sky-500/20 text-sky-300">Catatan #${idx + 1} (${formatTime(ev.time)})</span>`;
+
+        const title = ev.type === 'multiple-choice' ? ev.question : (ev.title || 'Catatan Guru');
+        const desc = ev.type === 'multiple-choice'
+          ? `<div class="text-xs text-slate-400 mt-1">${ev.choices.length} Pilihan Jawaban ${ev.isMultiSelect ? '(Multi-Select)' : '(Pilihan Ganda)'}</div>`
+          : `<div class="text-xs text-sky-300 mt-1">${ev.note}</div>`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            ${badge}
+            <span class="text-xs font-mono text-slate-400">${isAnswered ? '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i>Selesai' : '<i class="fa-regular fa-circle text-slate-500 mr-1"></i>Belum'}</span>
+          </div>
+          <div class="text-sm font-semibold text-white leading-snug">${title}</div>
+          ${desc}
+          <div class="flex justify-end pt-1">
+            <button class="px-3 py-1 rounded-lg bg-blue-600/80 hover:bg-blue-600 text-xs font-semibold text-white transition-colors">
+              ${isAnswered ? 'Buka & Tinjau' : 'Jawab Soal Ini'} <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        `;
+
+        card.querySelector('button').addEventListener('click', () => {
+          if (player && typeof player.seekTo === 'function') player.seekTo(ev.time, true);
+          triggerEvent(idx);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+
+    function handleLessonCompleted() {
+      hideAllCards();
+      document.getElementById('completedStateCard').classList.remove('hidden');
+      switchTab('interaction');
+
+      const name = document.getElementById('studentNameInput').value || 'Learner';
+      const qs = currentLesson.events.filter(e => e.type === 'multiple-choice');
+
+      let correct = 0;
+      qs.forEach(q => {
+        const a = studentAnswers[q.id];
+        if (!a) return;
+        if (q.isMultiSelect) {
+          const cIds = q.choices.filter(c => c.isCorrect).map(c => c.id).sort();
+          const sIds = Array.isArray(a) ? [...a].sort() : [];
+          if (JSON.stringify(cIds) === JSON.stringify(sIds)) correct++;
+        } else {
+          const c = q.choices.find(ch => ch.isCorrect);
+          if (c && a === c.id) correct++;
+        }
+      });
+      const scorePct = qs.length > 0 ? Math.round((correct / qs.length) * 100) : 100;
+      document.getElementById('finalScoreDisplay').textContent = `${qs.length} / ${qs.length}`;
+      document.getElementById('finalScoreRatio').textContent = `Soal Telah Berhasil Dikerjakan`;
+
+
+      // Save to localStorage
+      const submissions = JSON.parse(localStorage.getItem('edpuzzle_submissions') || '[]');
+      submissions.unshift({
+        studentName: name,
+        scorePercent: scorePct,
+        correctCount: correct,
+        totalQuestions: qs.length,
+        watchPercentage: 100,
+        submittedAt: new Date().toISOString()
+      });
+      localStorage.setItem('edpuzzle_submissions', JSON.stringify(submissions));
+
+      // Also try to send to API if available
+      fetch('/api/submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lessonId: currentLesson.id,
+          studentName: name,
+          answers: studentAnswers,
+          watchPercentage: 100
+        })
+      }).catch(() => {});
+    }
+
+    // Super Admin Authentication & Protected Answer Key
+    const SUPER_ADMIN_PASSWORDS = ['admin123', 'potensikreatif', 'superadmin'];
+    let isSuperAdminAuthenticated = sessionStorage.getItem('potensi_superadmin_auth') === 'true';
+
+    const superAdminAuthModal = document.getElementById('superAdminAuthModal');
+    const answerKeyModal = document.getElementById('answerKeyModal');
+    const passwordInput = document.getElementById('superAdminPasswordInput');
+    const authErrorBox = document.getElementById('superAdminAuthError');
+
+    // Toggle password visibility
+    document.getElementById('btnTogglePasswordVisibility').addEventListener('click', () => {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      const icon = document.querySelector('#btnTogglePasswordVisibility i');
+      if (icon) icon.className = type === 'password' ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash text-amber-400';
+    });
+
+    function openSuperAdminAuth() {
+      authErrorBox.classList.add('hidden');
+      passwordInput.value = '';
+      superAdminAuthModal.classList.remove('hidden');
+      setTimeout(() => passwordInput.focus(), 100);
+    }
+
+    function closeSuperAdminAuth() {
+      superAdminAuthModal.classList.add('hidden');
+    }
+
+    document.getElementById('btnCloseSuperAdminAuth').addEventListener('click', closeSuperAdminAuth);
+    document.getElementById('btnCancelSuperAdminAuth').addEventListener('click', closeSuperAdminAuth);
+
+    document.getElementById('superAdminAuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const enteredPass = passwordInput.value.trim();
+
+      if (SUPER_ADMIN_PASSWORDS.includes(enteredPass)) {
+        isSuperAdminAuthenticated = true;
+        sessionStorage.setItem('potensi_superadmin_auth', 'true');
+        closeSuperAdminAuth();
+        showToast('👑 Akses Super Admin terverifikasi! Kunci jawaban dibuka.');
+        renderAnswerKeyModal();
+      } else {
+        authErrorBox.classList.remove('hidden');
+        document.getElementById('superAdminAuthErrorText').textContent = 'Password Super Admin salah! Akses ditolak.';
+        passwordInput.classList.add('border-rose-500');
+        playBeep(220, 'sawtooth', 0.3);
+      }
+    });
+
+    document.getElementById('btnOpenAnswerKey').addEventListener('click', () => {
+      if (isSuperAdminAuthenticated) {
+        renderAnswerKeyModal();
+      } else {
+        openSuperAdminAuth();
+      }
+    });
+
+    function renderAnswerKeyModal() {
+      answerKeyModal.classList.remove('hidden');
+      const list = document.getElementById('answerKeyList');
+      list.innerHTML = '';
+
+      currentLesson.events.forEach((ev, idx) => {
+        const item = document.createElement('div');
+        item.className = 'p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 flex flex-col gap-2';
+
+        if (ev.type === 'multiple-choice') {
+          const correctChoices = ev.choices.filter(c => c.isCorrect).map(c => c.text);
+          const allChoices = ev.choices.map(c => `<span class="${c.isCorrect ? 'text-emerald-400 font-bold' : 'text-slate-400'}">${c.isCorrect ? '✓ ' : '• '}${c.text}</span>`).join(' &nbsp;|&nbsp; ');
+
+          item.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Checkpoint ${idx + 1} (${formatTime(ev.time)}) - ${ev.isMultiSelect ? 'Multi-Select' : 'Multiple Choice'}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 font-medium">Soal Kuis</span>
+            </div>
+            <div class="text-sm font-semibold text-white">${ev.question}</div>
+            <div class="text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-700/60">
+              <span class="font-bold text-emerald-400">Kunci Jawaban:</span> ${correctChoices.join(', ')}
+            </div>
+            <div class="text-xs text-slate-400"><strong>Pilihan:</strong> ${allChoices}</div>
+            ${ev.explanation ? `<div class="text-xs text-slate-400 italic">💡 <strong>Penjelasan:</strong> ${ev.explanation}</div>` : ''}
+          `;
+        } else {
+          item.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Checkpoint ${idx + 1} (${formatTime(ev.time)}) - Catatan Guru</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 font-medium">Catatan Materi</span>
+            </div>
+            <div class="text-sm font-semibold text-sky-300">${ev.title || 'Catatan Penting'}</div>
+            <div class="text-xs text-slate-300 bg-sky-950/40 p-2.5 rounded-lg border border-sky-800/40">${ev.note}</div>
+          `;
+        }
+
+        list.appendChild(item);
+      });
+    }
+
+    document.getElementById('btnLogoutSuperAdmin').addEventListener('click', () => {
+      isSuperAdminAuthenticated = false;
+      sessionStorage.removeItem('potensi_superadmin_auth');
+      answerKeyModal.classList.add('hidden');
+      showToast('🔒 Akses Super Admin berhasil dikunci kembali.');
+    });
+
+    document.getElementById('btnCloseAnswerKey').addEventListener('click', () => {
+      answerKeyModal.classList.add('hidden');
+    });
+
+
+    document.getElementById('btnRestartLesson').addEventListener('click', () => {
+
+      loadLesson(currentLesson);
+      if (player && typeof player.seekTo === 'function') {
+        player.seekTo(0, true);
+        player.playVideo();
+      }
+    });
+
+    document.getElementById('btnViewResults').addEventListener('click', openGradebook);
+    document.getElementById('btnOpenGradebook').addEventListener('click', (e) => {
+      e.preventDefault();
+      openGradebook();
+    });
+    document.getElementById('btnCloseGradebook').addEventListener('click', () => document.getElementById('gradebookModal').classList.add('hidden'));
+
+    function openGradebook() {
+      // Automatically open dedicated Gradebook analytics in a new tab
+      if (window.location.protocol.startsWith('http')) {
+        window.open('/gradebook', '_blank');
+      } else {
+        window.open('http://localhost:3005/gradebook', '_blank');
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+
